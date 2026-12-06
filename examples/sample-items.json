@@ -1,0 +1,22 @@
+[
+  {
+    "itemType": "book",
+    "title": "The Chinese in London",
+    "creators": [
+      {
+        "firstName": "Kwee Choo",
+        "lastName": "Ng",
+        "creatorType": "author"
+      }
+    ],
+    "date": "1968",
+    "publisher": "Oxford University Press",
+    "place": "London",
+    "ISBN": "",
+    "tags": [
+      {
+        "tag": "示例文献"
+      }
+    ]
+  }
+]

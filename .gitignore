@@ -1,0 +1,32 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Obsidian workspace state and caches
+.obsidian/workspace*.json
+.obsidian/cache/
+.trash/
+
+# Research data that must not be published by default
+private/
+/vault/
+library/
+*.pdf
+*.epub
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
