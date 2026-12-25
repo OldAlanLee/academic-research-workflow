@@ -1,145 +1,51 @@
-# 学术研究工作流：OpenClaw 初筛 → Obsidian → Hermes 深化
+# Academic Research Workflow｜学术研究双库规范
 
-一个面向中文学术研究的可复用工作流：先由 OpenClaw 调动多个 AI 角色完成主题搜索与初筛，再由 Hermes 接手完成笔记整理、文献核实与入库，把结果沉淀为结构化 Obsidian 知识和可引用的 Zotero 书目。
+**规范 1.0.0 · 2026-12-25**　|　[智能体先读此页](AGENTS.md)　|　[版本变化](CHANGELOG.md)　|　[模拟演练](training/README.md)
 
-> 本仓库提供流程说明、知识库规范和 Zotero 接入示例。它不包含个人笔记库、文献文件、数据库或任何真实的本机路径。
+面向中文学术研究的多智能体工作流。OpenClaw 负责初筛，Hermes 接手核验，研究者裁决。Obsidian 存放可追溯的研究笔记，Zotero 管理具体版本与引文信息。可配合 [Historia 个人历史研究工作台](https://github.com/OldAlanLee/Historia-Releases) 使用，也可完全独立运行。
 
-## 设计背景与适用范围
+**第一次交给智能体时，先让它用随包的两篇虚构文献和两个同名专题完成演练。不要把模板目录复制进真实知识库。**
 
-本流程参照世界史研究的专业工作习惯开发，重点关注多角度史料梳理、一手与二手材料区分、规范性文本与描述性记录辨析、书目信息核验及引文可追溯性。
+## 四份规范
 
-流程不限定于世界史。其他人文社会科学研究者也可以根据本学科的材料特点、引用规范和证据标准进行调整。
-
-## 工作流一览
-
-本仓库描述的是固定软件链：**OpenClaw → Obsidian → Hermes → Zotero**。OpenClaw 负责第一棒的搜索与初筛，Hermes 负责第二棒的深化与核验，二者不是可互换的泛化角色。
-
-```mermaid
-flowchart LR
-    A["主题与研究问题"] --> B["OpenClaw：多角色搜索与初筛"]
-    B --> C["Obsidian：专题笔记与候选文献"]
-    C --> D["Hermes：接手深化、核验与入库"]
-    D --> E["Zotero 文献库 + Obsidian 索引"]
-    E --> F["可写作、可引用的研究资产"]
-```
-
-核心原则是先保留研究线索，再逐层核验。OpenClaw 的初筛阶段允许保留不确定性；Hermes 接手后，进入正式索引和文献库之前，作者、年份、出版社、页码等信息必须有可靠来源。
-
-## 适用场景
-
-- 围绕一个陌生主题快速建立多学科研究地图。
-- 把一次性的 AI 搜索结果沉淀为长期可维护的专题笔记。
-- 从综述或笔记中提取文献，补全书目信息并导入 Zotero。
-- 让多个 AI 助手按照同一套目录、命名和引用规范协作。
-
-## 仓库结构
-
-| 路径 | 内容 |
+| 阅读顺序 | 要回答的问题 |
 |---|---|
-| [`docs/workflow.md`](docs/workflow.md) | 总体架构、角色分工与三步深化流程 |
-| [`docs/knowledge-base-schema.md`](docs/knowledge-base-schema.md) | Obsidian 目录、命名、frontmatter、模板与写作纪律 |
-| [`docs/zotero-connector.md`](docs/zotero-connector.md) | Zotero Connector 写入方式、Local API 差异与验证方法 |
-| [`examples/vault/`](examples/vault/) | 可直接复制的 Obsidian 索引与笔记模板 |
-| [`examples/python/save_items.py`](examples/python/save_items.py) | 批量写入 Zotero 的最小 Python 示例 |
-| [`examples/sample-items.json`](examples/sample-items.json) | `save_items.py` 的输入示例 |
-| [`.env.example`](.env.example) | 路径和本地服务地址的通用占位符 |
-
-## 快速开始
-
-### 1. 准备目录和变量
-
-复制 `.env.example` 为 `.env`，按自己的环境填写。`.env` 已被 `.gitignore` 排除，不会进入版本库。
+| 1 · [workflow.md](docs/workflow.md) | 谁负责哪一棒？何时可以写入？如何跨机交接、重试和回滚？ |
+| 2 · [knowledge-base-schema.md](docs/knowledge-base-schema.md) | 怎样命名、填写 22 个文献字段、处理同名链接和分章脚注？ |
+| 3 · [zotero-library-schema.md](docs/zotero-library-schema.md) | 如何区分作品与版本，映射作者角色、载体、标识和引文页？ |
+| 4 · [zotero-connector.md](docs/zotero-connector.md) | 怎样选择文件、客户端、Local API 或 Connector？怎样核对结果？ |
 
 ```text
-OBSIDIAN_VAULT=<PATH_TO_OBSIDIAN_VAULT>
-ZOTERO_CONNECTOR_URL=<ZOTERO_LOCAL_SERVICE_URL>
-ZOTERO_DATA_DIR=<PATH_TO_ZOTERO_DATA_DIRECTORY>
+研究问题 → OpenClaw 初筛 → 过程稿 / 专题 / 批次 → Hermes 核验 → 人工批准
+                 ↓ 暂缓项保留                       ↓ 按版本复用或写入
+            证据缺口与不同解释             Zotero 回读 → 正式笔记 → 主索引 → 跨机复查
 ```
 
-PowerShell 示例：
+## 上手：约定相同，内容可以不同
 
-```powershell
-$env:OBSIDIAN_VAULT = '<PATH_TO_OBSIDIAN_VAULT>'
-$env:ZOTERO_CONNECTOR_URL = '<ZOTERO_LOCAL_SERVICE_URL>'
-$env:ZOTERO_DATA_DIR = '<PATH_TO_ZOTERO_DATA_DIRECTORY>'
+1. 每台设备将同一版仓库放到工作库之外。个人库与群组库、不同项目的库分别登记。不要用同一个网盘同步活跃的 Zotero 数据目录。
+2. 将 [AGENTS.md](AGENTS.md) 最后一段交给本机智能体。阅读四份规范后，在有 Node.js 18+ 的机器执行下面的命令。无需联网、密钥、第三方应用或额外安装。
+
+```sh
+node tools/check.cjs --self-test
 ```
 
-Bash、zsh 示例：
+3. 预期 `selfTest: PASS`，6 篇正式区笔记、2 篇文献、8 处链接、2 处脚注、2 个唯一书目候选。没有 Node.js 时按[训练说明](training/README.md)手工核对。再完成 10 道[判断题](training/cases/questions.md)。交回结果后停止，尚未授权真实数据操作。
+4. 用户另行批准后，使用[设备表](templates/device.md)和[只读盘点回执](templates/audit.md)记录各机差异。先试一个专题，确认恢复手段、批准范围和唯一写入设备，最后才执行具体批次。核验不全则留在交接区。
 
-```bash
-export OBSIDIAN_VAULT='<PATH_TO_OBSIDIAN_VAULT>'
-export ZOTERO_CONNECTOR_URL='<ZOTERO_LOCAL_SERVICE_URL>'
-export ZOTERO_DATA_DIR='<PATH_TO_ZOTERO_DATA_DIRECTORY>'
-```
+## 模板与工具
 
-这里的 `<...>` 是占位符，不是要提交到 GitHub 的真实地址。Zotero 本地服务的常见形式是对照本机回环地址；请以你当前 Zotero 版本和设置中显示的信息为准。
+- 阅读笔记：[完整模板](examples/vault/文献/文献精读笔记模板.md) · [字段清单](tools/fields.json) · [索引模板](examples/vault/索引/文献索引.md)。只复制所需模板，换掉说明文字和占位符，核对已有路径。
+- 研究对象：[专题](templates/topic.md) · [概念、事件与人物](templates/card.md) · [证据台账](templates/evidence.md)。
+- 批次交接：[交接单](templates/handoff.md) · [候选文献](templates/candidates.md) · [回读单](templates/receipt.md) · [迁移清单](templates/migration.md)。
+- [只读工具说明](tools/README.md) · [环境变量占位符](.env.example) · [贡献须知](CONTRIBUTING.md)。复制填写的表单与本机配置应另存到仓库外。
 
-### 2. 初始化 Obsidian 库
+**兼容性提醒**：完整仓库中的 `examples/python/save_items.py` 仍是带写入行为的旧示例（本地学习包不含该脚本），不是自测工具。首次学习和盘点时禁止运行。`examples/sample-items.json` 是旧式条目结构示例；给 Historia 或只读检查器用的是 [CSL JSON 演练文件](training/books.json)。
 
-在 `${OBSIDIAN_VAULT}` 中建立以下目录，然后把 `examples/vault/` 的内容复制进去：
+## 可选：配合 Historia 1.0.1
 
-```text
-${OBSIDIAN_VAULT}/
-├── 书稿/
-├── 论文/
-├── 学者/
-├── 文献/
-├── 索引/
-├── 学术方法论.md
-├── 学术翻译.md
-├── 文件搬运指引.md
-├── 用户档案.md
-└── 笔记规范.md
-```
+先用 Obsidian 笔记和 Zotero 导出的 CSL JSON，分别核查来源、阅读进度、同名链接和脚注。用“打开笔记库”的排除选项跳过 `过程稿`。软件内确认仅影响本次会话及手动导出的索引，不会改写源库。应用中没有自动检查的条款仍由研究者执行。
 
-如果使用其他 AI 助手操作知识库，先让它阅读 [`docs/knowledge-base-schema.md`](docs/knowledge-base-schema.md)。
+## 范围与许可
 
-### 3. 执行研究流程
-
-1. 明确主题、时间范围、地域范围和希望回答的核心问题。
-2. 由 OpenClaw 调动历史学家、人类学家、统计学家、地理学家、叙述学家和综合者，并行搜索并形成多角度综述。
-3. OpenClaw 将初筛结果写入 Obsidian，留下专题笔记、候选文献清单和不确定项。
-4. Hermes 接手库内文件，把初筛结果整理为规范专题笔记，保留“待核实”标记和来源线索。
-5. Hermes 从笔记中提取文献，逐条核验作者、题名、版本、出版者和年份。
-6. Hermes 将核验后的书目写入 Zotero，再更新文献、学者和概念索引。
-
-### 4. 测试 Zotero 写入
-
-先确认桌面客户端正在运行，然后查看 [`docs/zotero-connector.md`](docs/zotero-connector.md)。使用示例脚本前，可先运行：
-
-```bash
-python examples/python/save_items.py examples/sample-items.json
-```
-
-示例只包含虚构或公共书目字段，不包含个人路径、API 密钥或笔记内容。
-
-## Hermes 接手后的三步深化
-
-OpenClaw 完成搜索与初筛后，将专题稿和候选文献清单写入 `${OBSIDIAN_VAULT}`。Hermes 直接读取这些文件，完成以下三步：
-
-| 步骤 | 执行者 | 输入 | 操作 | 输出 |
-|---|---|---|---|---|
-| 整理专题 | Hermes | OpenClaw 的搜索报告与专题初稿 | 补 frontmatter、标注不确定性、建立双链 | 规范专题笔记 |
-| 核实文献 | Hermes | 初稿中的候选文献清单 | 增加书目信息并核对来源 | 可引用书目 |
-| 建立连接 | Hermes | 专题笔记与书目 | 写入 Zotero、更新索引 | 知识库与文献库互联 |
-
-## 隐私与匿名化约定
-
-- 匿名化只作用于本机软件目录、数据库位置和潜在 API 凭据，不替换或泛化 OpenClaw、Hermes 等流程组件名称。
-- 所有真实本机路径使用 `<PATH_TO_...>` 或 `${VARIABLE_NAME}` 表示。
-- 不提交 `.env`、个人 Obsidian 库、PDF、Zotero 数据库及数据库附属文件。
-- `source_file` 等 frontmatter 字段只保存占位符或相对于库根目录的路径。
-- 示例文献和主题均为中性示例，不包含个人研究计划或身份信息。
-- 提交前可用 `rg -n -i "[A-Z]:\\\\|/Users/|/home/|source_file:.*/"` 检查可能残留的本机路径。
-
-## Zotero 兼容性提示
-
-不同 Zotero 版本对本地 HTTP 服务的限制不同。Connector 的 `/connector/saveItems` 适合最小写入示例，但它原本服务于浏览器扩展，不能视为长期稳定的公共 API。自动化需求较高时，优先使用 Zotero Local API，并按其当前文档启用访问和写入授权。
-
-## 贡献
-
-欢迎补充模板、修复文档或增加经过验证的适配方式。提交前请阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)，不要提交个人研究数据。
-
-## 许可证
-
-本仓库采用 [MIT License](LICENSE)。
+本工作流、模板与检查脚本沿用本仓库的 [MIT License](LICENSE)。目录 `tools/vendor/` 内附 [js-yaml 许可声明](tools/vendor/js-yaml.LICENSE.txt)。本仓库不含 Historia 程序或其源码，不授予该软件的使用、教学演示或再分发许可；其授权政策见[产品公开说明](https://github.com/OldAlanLee/Historia-Releases/blob/main/RIGHTS.md)。使用本规范不要求取得该软件。
