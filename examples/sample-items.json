@@ -1,21 +1,18 @@
 [
   {
     "itemType": "book",
-    "title": "The Chinese in London",
+    "title": "港口条例的编排（虚构）",
     "creators": [
       {
-        "firstName": "Kwee Choo",
-        "lastName": "Ng",
+        "name": "样本甲",
         "creatorType": "author"
       }
     ],
-    "date": "1968",
-    "publisher": "Oxford University Press",
-    "place": "London",
-    "ISBN": "",
+    "date": "2024",
+    "publisher": "虚构出版社",
     "tags": [
       {
-        "tag": "示例文献"
+        "tag": "模拟记录"
       }
     ]
   }

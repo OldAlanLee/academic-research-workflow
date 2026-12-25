@@ -1,0 +1,38 @@
+[
+  {
+    "type": "book",
+    "id": "demoAlpha2024",
+    "title": "港口条例的编排（虚构）",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "publisher": "虚构出版社",
+    "author": [
+      {
+        "literal": "样本甲"
+      }
+    ]
+  },
+  {
+    "type": "book",
+    "id": "demoBeta2025",
+    "title": "市政账簿的编制（虚构）",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "publisher": "虚构出版社",
+    "author": [
+      {
+        "literal": "样本乙"
+      }
+    ]
+  }
+]

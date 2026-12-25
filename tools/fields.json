@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "requiredKeys": [
+    "title",
+    "author",
+    "year",
+    "original_year",
+    "edition",
+    "publisher",
+    "place",
+    "publication",
+    "volume",
+    "issue",
+    "pages",
+    "type",
+    "doi",
+    "isbn",
+    "source_file",
+    "read_date",
+    "read_mode",
+    "depth",
+    "verification",
+    "zotero_status",
+    "zotero_citekey",
+    "tags"
+  ],
+  "core": [
+    "title",
+    "author",
+    "year",
+    "type",
+    "read_mode",
+    "depth"
+  ],
+  "verification": [
+    "待核实",
+    "部分核实",
+    "已核实"
+  ],
+  "zotero_status": [
+    "待核对",
+    "已入 Zotero",
+    "不适用"
+  ],
+  "years": [
+    "year",
+    "original_year"
+  ],
+  "date": [
+    "read_date"
+  ],
+  "lists": [
+    "tags"
+  ],
+  "types": {
+    "book": "book",
+    "bookSection": "chapter",
+    "chapter": "chapter",
+    "journalArticle": "article-journal",
+    "article": "article-journal",
+    "thesis": "thesis",
+    "report": "report",
+    "webpage": "webpage",
+    "manuscript": "manuscript"
+  }
+}
