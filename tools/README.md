@@ -1,6 +1,6 @@
 # 双库离线只读检查器
 
-需要 Node.js 18+；使用随包附带的 js-yaml 4.1.1（[MIT 声明](vendor/js-yaml.LICENSE.txt)）。不调用模型、网络、Zotero 服务或自动安装器；不读取 `.env`；无写回选项。**如果没有 Node.js，按[手工验收](../training/README.md)执行，不要自行安装。** 本工具是工作流辅助脚本，可独立使用，不包含 Historia 程序或其私有源代码。
+需要 Node.js 18+；使用随包附带的 js-yaml 4.1.1（[MIT 声明](vendor/js-yaml.LICENSE.txt)）。不调用模型、网络、Zotero 服务或自动安装器；不读取 `.env`；无写回选项。**如果没有 Node.js，按[手工验收](../training/README.md)执行，不要自行安装。** 本检查器独立运行，无需下载 SeeZe（思绎），也不包含该软件的程序或源码。
 
 ## 操作
 

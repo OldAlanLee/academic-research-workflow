@@ -2,7 +2,7 @@
 
 **规范 1.0.0 · 2026-12-25**　[首页](../README.md) · [执行入口](../AGENTS.md) · [笔记规范](knowledge-base-schema.md) · [书目规范](zotero-library-schema.md) · [接口说明](zotero-connector.md)
 
-研究者定问题与取舍；OpenClaw 做多角度检索和初筛；Hermes 整理、核验并在获准后写库。Obsidian 保存研究过程与论证，Zotero 管理可引用版本的出版信息。Historia 可用于只读抽查，整套流程可脱离 Historia 独立使用。
+研究者定问题与取舍；OpenClaw 做多角度检索和初筛；Hermes 整理、核验并在获准后写库。Obsidian 保存研究过程与论证，Zotero 管理可引用版本的出版信息。研究者可选用 [SeeZe（思绎）](../README.md) 只读抽查笔记、书目与脚注的关联。工作流可独立运行。
 
 ## 1. 先选择执行模式
 

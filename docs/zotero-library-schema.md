@@ -72,6 +72,6 @@
 
 - 同一账号下的个人库与各群组库分开登记。研究中只选一个写入端，其他设备等同步完成后回读，不在各机重复导入同一份导出文件。Zotero 分类与本地文件夹的映射是工作约定，不要求双方物理结构一模一样。
 - 在桌面软件和文字处理插件中固定 Chicago 脚注与书目制的目标版次、语种与定制要求。抽查首次完整注、后续短注和文末书目各一条；特别核实中文姓名、机构作者、译本及期刊页段。正式排版以刊物要求为准。
-- 供 Historia 使用时，在 Zotero 导出 **CSL JSON**，实际检查 `title`、`issued`、作者与 DOI 等字段。作者年份候选和图谱关系不作为引文内容核实。不要把导出文件当完整备份。
+- 供 SeeZe 使用时，在 Zotero 导出 **CSL JSON**，实际检查 `title`、`issued`、作者与 DOI 等字段。作者年份候选和图谱关系不作为引文内容核实。不要把导出文件当完整备份。
 
 官方参考：[条目类型与字段](https://www.zotero.org/support/kb/item_types_and_fields) · [重复检测](https://www.zotero.org/support/duplicate_detection) · [引文与写作插件](https://www.zotero.org/support/word_processor_integration) · [同步](https://www.zotero.org/support/sync)。
