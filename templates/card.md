@@ -1,8 +1,8 @@
 ---
 title: ""
 type: "概念"
-aliases: []
 tags: []
+aliases: []
 ---
 
 # 名称

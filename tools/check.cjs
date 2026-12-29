@@ -29,7 +29,7 @@ function list(root){
   const file=path.posix.join(rel,item.name);if(item.isSymbolicLink()){skipped.links++;continue}
   if(item.name.startsWith('.')||item.name.startsWith('~')||['过程稿','模板','templates','node_modules'].includes(norm(item.name))){if(item.isDirectory())skipped.folders++;continue}
   if(item.isDirectory()){scan(file);continue}
-  if(!item.isFile()||!(/\.(md|markdown)$/i.test(item.name))||/模板\.(md|markdown)$/i.test(item.name))continue;
+  if(!item.isFile()||!(/\.(md|markdown)$/i.test(item.name))||/^(?:_模板\s*[-－]|.*模板\.(?:md|markdown)$)/i.test(item.name))continue;
   if(rows.length>=10000)throw Error('超过 10000 篇，请分库盘点');
   rows.push([file,path.join(root,file)]);
  }}scan('');rows.sort(([a],[b])=>a<b?-1:a>b?1:0);return {rows,skipped};
@@ -68,6 +68,10 @@ function audit(root,books,details=false){
   if(first)counts.withHeader++;
   const lit=(file.split('/').includes('文献')&&!/索引|规范|导航|引用格式/.test(path.posix.basename(file)))||(Array.isArray(attrs.tags)?attrs.tags.includes('文献笔记'):attrs.tags==='文献笔记')||has(spec.types,attrs.type);
   if(lit){counts.literature++;
+   const keys=Object.keys(attrs).filter(k=>fieldSet.has(k));
+   if(keys.length===fieldSet.size&&keys.some((k,i)=>k!==spec.requiredKeys[i]))flag('FIELD_ORDER',file,1);
+   if(['article','article-journal','chapter'].includes(attrs.type))flag('LEGACY_TYPE',file,1,'type');
+   if(Array.isArray(attrs.tags)&&(attrs.tags[0]!=='文献笔记'||new Set(attrs.tags.map(norm)).size!==attrs.tags.length))flag('TAG_ORDER_OR_REPEAT',file,1,'tags');
    for(const key of fieldSet){if(!has(attrs,key)){flag('FIELD_ABSENT',file,1,key);continue}
     const val=attrs[key];if(spec.core.includes(key)&&!fmt(val))flag('CORE_EMPTY',file,1,key);
     if(spec.years.includes(key)){if(val!=null&&(!Number.isSafeInteger(val)||val===0))flag('YEAR_TYPE',file,1,key)}
@@ -91,14 +95,17 @@ function audit(root,books,details=false){
     }else if(lookup.has(titles(attrs.title)))flag('TITLE_ONLY',file,1);else flag('NO_CANDIDATE',file,1);
    }
   }
+  const sections=[];
   const defs=new Map(),refs=[];let chapter=0,fence='',inSection=false,linked=false,quote=null;
   for(let n=first;n<lines.length;n++){
    const raw=lines[n];const block=raw.match(/^\s{0,3}(`{3,}|~{3,})/);if(fence){if(raw.trim().startsWith(fence)&&!raw.trim().slice(fence.length).trim())fence='';continue}if(block){fence=block[1];continue}
    const l=raw.replace(/`+[^`]*`+/g,' ');if(/^#\s/.test(l))chapter=n+1;
+   if(lit&&/^##\s/.test(l))sections.push(l.slice(2).trim());
    if(/^#{1,6}\s/.test(l))inSection=/关联笔记|相关笔记/.test(l);
    if(/^\s*\|/.test(l)){
     const cells=l.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(x=>x.trim());
     const col=cells.findIndex(x=>/^(原文[（(]摘录[）)]|直接引文|原文)$/.test(x));
+    if(col>=0&&lit&&/摘要|仅元数据/.test(fmt(attrs.read_mode)))flag('QUOTE_SCOPE',file,n+1);
     if(col>=0)quote=[col,cells.findIndex(x=>/^(页码|定位|位置|出处)$/.test(x))];
     else if(quote&&cells[quote[0]]&&!cells.every(x=>/^:?-+:?$/.test(x))&&(!cells[quote[1]]||/^(摘要|待核实|待补|未知|[-—]+)$/.test(cells[quote[1]])))flag('QUOTE_LOCATOR',file,n+1);
    }else quote=null;
@@ -109,6 +116,11 @@ function audit(root,books,details=false){
    }
    const d=l.match(/^ {0,3}\[\^([^\]\s]+)\]:/);if(d){if(!defs.has(d[1]))defs.set(d[1],[]);defs.get(d[1]).push({chapter,line:n+1,used:false})}
    for(const m of l.matchAll(/\[\^([^\]\s]+)\](?!:)/g))refs.push({key:m[1],chapter,line:n+1});
+  }
+  if(lit){
+   const required=['零、一句话概括','四、主要论断','九、关联笔记','十、后续行动'];
+   const selected=sections.filter(t=>required.includes(t));
+   if(selected.join('|')!==required.join('|'))flag('SECTION_LAYOUT',file);
   }
   if(lit&&!linked)flag('ASSOCIATION_SECTION',file);if(fence)flag('FENCE_REVIEW',file);
   for(const arr of defs.values()){const seen=new Set();for(const d of arr){if(seen.has(d.chapter))flag('DUPLICATE_FOOTNOTE',file,d.line);seen.add(d.chapter)}}

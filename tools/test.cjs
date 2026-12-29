@@ -20,5 +20,7 @@ try{
  test('重复属性和缺键',()=>{assert.equal(run(raw.replace('year: 2024','year: 2024\nyear: 2024')).byCode.HEADER_REVIEW,1);assert.equal(run(raw.replace('year: 2024\n','')).byCode.FIELD_ABSENT,1)});
  test('ISBN-10/13、DOI 括号',()=>{assert.equal(isbn('0-306-40615-2'),'9780306406157');assert.equal(isbn('9780306406158'),'');assert.equal(cleanDOI('https://doi.org/10.1000/TEST(94)'),'10.1000/test(94)')});
  test('摘要模式不泄露笔记标题和目录',()=>{const s=JSON.stringify(run(raw+'\n[[不存在]]'));assert.ok(!s.includes('港口条例')&&!s.includes(root)&&!s.includes('不存在'))});
+ test('旧顺序、旧类型、标签和标题',()=>{const z=run(raw.replace(/(title: .*\n)(author: .*\n)/,'$2$1').replace('type: "book"','type: "article"').replace('  - 港口史','  - 港口史\n  - 港口史').replace('九、关联笔记','相关笔记'));for(const k of ['FIELD_ORDER','LEGACY_TYPE','TAG_ORDER_OR_REPEAT','SECTION_LAYOUT'])assert.equal(z.byCode[k],1)});
+ test('摘要直接引文与旧模板排除',()=>{fs.writeFileSync(p.join(root,'文献','_模板 - 文献精读笔记.md'),'演练');assert.equal(run().counts.notes,6);assert.equal(run(raw+'\n| # | 原文（摘录） | 页码 | 我的理解 |').byCode.QUOTE_SCOPE,1)});
  console.log(`共 ${passed} 组通过。`);
 }finally{fs.rmSync(root,{recursive:true,force:true})}

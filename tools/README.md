@@ -1,6 +1,6 @@
 # 双库离线只读检查器
 
-需要 Node.js 18+；使用随包附带的 js-yaml 4.1.1（[MIT 声明](vendor/js-yaml.LICENSE.txt)）。不调用模型、网络、Zotero 服务或自动安装器；不读取 `.env`；无写回选项。**如果没有 Node.js，按[手工验收](../training/README.md)执行，不要自行安装。** 本检查器独立运行，无需下载 SeeZe（思绎），也不包含该软件的程序或源码。
+需要 Node.js 18+；使用随包附带的 js-yaml 4.1.1（[MIT 声明](vendor/js-yaml.LICENSE.txt)）。不调用模型、网络、Zotero 服务或自动安装器；不读取 `.env`；无写回选项。**如果没有 Node.js，按[手工验收](../training/README.md)执行，不要自行安装。** 本检查器独立运行，无需下载 SeeZee（思绎），也不包含该软件的程序或源码。
 
 ## 操作
 
@@ -29,7 +29,7 @@ node tools/check.cjs --vault "training/vault" --csl "training/books.json" --deta
 
 检查普通 Markdown 的 UTF-8、开头扁平 YAML、文献字段与类型、完整路径、双链、编号脚注，以及指定 CSL 数组的基本结构、标识与题名/所用版年份/类型冲突。只读当前选取范围。计数 `uniqueCandidates` 表示至少一个强标识命中且指向唯一的导出条目；仍要看冲突提示，不能代替学术核验或客户端回读。
 
-默认跳过点开头的路径、`过程稿`、`模板`、`templates`、`node_modules`、文件名以“模板”结尾的 Markdown 和符号链接；`skipped.folders`、`skipped.links` 为跳过的目录与文件系统链接数。每篇 2 MiB、全目录 10,000 篇、CSL 24 MiB 为本检查器上限，过大笔记报告 `READ_OR_SIZE`。未解析文件既不修改也不能算已核实。若某目录自定义为过程区，请先在获准的副本中排除，或保留为人工复核。
+默认跳过点开头的路径、`过程稿`、`模板`、`templates`、`node_modules`、文件名以“_模板 -”开头或以“模板”结尾的 Markdown 和符号链接；`skipped.folders`、`skipped.links` 为跳过的目录与文件系统链接数。每篇 2 MiB、全目录 10,000 篇、CSL 24 MiB 为本检查器上限，过大笔记报告 `READ_OR_SIZE`。未解析文件既不修改也不能算已核实。若某目录自定义为过程区，请先在获准的副本中排除，或保留为人工复核。
 
 | 提示码 | 建议动作 |
 |---|---|
@@ -44,4 +44,8 @@ node tools/check.cjs --vault "training/vault" --csl "training/books.json" --deta
 
 边界：这是一轮静态筛查。它不解析全部插件语法、相对 Markdown 链接、别名和锚点有效性，不比较全部作者角色，不检查引文原句真假、证明材料、正文全部引用与线上数据库；被标为文献的依据包括目录、类型和标签，可能有误报。普通双链统计排除常见围栏和行内代码、常见附件、页内锚点；不可直接和其他软件统计等同。不要以“消除全部告警”为由批量改稿。
 
-可选回归：`node tools/test.cjs` 在系统临时目录创建虚构副本，验证十组正反例。需要临时写入权限，不属于只读首次学习任务。
+可选回归：`node tools/test.cjs` 在系统临时目录创建虚构副本，验证十二组正反例。需要临时写入权限，不属于只读首次学习任务。
+
+## 1.1.0 迁移提示
+
+`FIELD_ORDER` 为基础键相对顺序不同，`LEGACY_TYPE` 为旧类型，`TAG_ORDER_OR_REPEAT` 为文献标签位置或重复问题，`SECTION_LAYOUT` 检查四个最小二级标题及顺序，`QUOTE_SCOPE` 表示摘要或仅元数据记录中出现了原文表头。以上只列候选；混合阅读范围、旧标题锚点与空白表格都要人工判断。脚本不检查全部正文、非文献模板和跨文件锚点，不写回笔记。

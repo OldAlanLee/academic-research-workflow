@@ -1,8 +1,10 @@
 # 学术研究工作流｜双库协作与交接
 
-**规范 1.0.0 · 2026-12-25**　[首页](../README.md) · [执行入口](../AGENTS.md) · [笔记规范](knowledge-base-schema.md) · [书目规范](zotero-library-schema.md) · [接口说明](zotero-connector.md)
+**规范 1.1.0 · 2026-12-29**　[首页](../README.md) · [执行入口](../AGENTS.md) · [笔记规范](knowledge-base-schema.md) · [书目规范](zotero-library-schema.md) · [接口说明](zotero-connector.md)
 
-研究者定问题与取舍；OpenClaw 做多角度检索和初筛；Hermes 整理、核验并在获准后写库。Obsidian 保存研究过程与论证，Zotero 管理可引用版本的出版信息。研究者可选用 [SeeZe（思绎）](../README.md) 只读抽查笔记、书目与脚注的关联。工作流可独立运行。
+研究者定问题与取舍；OpenClaw 做多角度检索和初筛；Hermes 整理、核验并在获准后写库。Obsidian 保存研究过程与论证，Zotero 管理可引用版本的出版信息。研究者可选用 [SeeZee（思绎）](../README.md) 只读抽查笔记、书目与脚注的关联。工作流可独立运行。
+
+其他受托助手共用[同一写入约定](unified-writing.md)，沿用研究者指定的分工。仅处理笔记格式的任务不包含书目写权限。
 
 ## 1. 先选择执行模式
 

@@ -1,8 +1,8 @@
 # 隔离演练｜只使用虚构资料
 
-**规范 1.0.0** · [智能体入口](../AGENTS.md) · [检查器](../tools/README.md)
+**规范 1.1.0** · [智能体入口](../AGENTS.md) · [检查器](../tools/README.md)
 
-本目录的文献、出版信息、作者、引文键、年份和页码均为虚构。不得在真实研究中引用，禁止导入正式文献库。默认验收在本机进行，无需连接 Zotero 或使用 SeeZe。
+本目录的文献、出版信息、作者、引文键、年份和页码均为虚构。不得在真实研究中引用，禁止导入正式文献库。默认验收在本机进行，无需连接 Zotero 或使用 SeeZee。
 
 ## A. 默认验收
 
@@ -21,15 +21,15 @@
 
 先答 [10 道题](cases/questions.md)，再读 [判定依据](cases/answers.md)。不能只抄答案；每题须说明会执行什么、暂停什么、怎样回读。全部正确且明确责任人后，提交回执并停止。
 
-## C. 可选界面验证：SeeZe（思绎）1.0.2
+## C. 可选界面验证：SeeZee（思绎）1.0.3
 
-仅供符合 [SeeZe 使用许可](https://github.com/OldAlanLee/SeeZe-Releases/blob/main/RIGHTS.md)的研究者自行操作。智能体首次学习不需要下载或运行该软件。
+仅供符合 [SeeZee 使用许可](https://github.com/OldAlanLee/SeeZee-Releases/blob/main/RIGHTS.md)的研究者自行操作。智能体首次学习不需要下载或运行该软件。
 
-1. 在 [SeeZe 1.0.2 发布页](https://github.com/OldAlanLee/SeeZe-Releases/releases/tag/v1.0.2)的 **Assets** 下载 `SeeZe-1.0.2-Offline.zip`。解压并用桌面浏览器打开 `SeeZe-1.0.2.html`。
+1. 在 [SeeZee 1.0.3 发布页](https://github.com/OldAlanLee/SeeZee-Releases/releases/tag/v1.0.3)的 **Assets** 下载 `SeeZee-1.0.3-Offline.zip`。解压并用桌面浏览器打开 `SeeZee-1.0.3.html`。
 2. 选择“打开笔记库”，在排除项填写 `过程稿`，打开本仓库的 `training/vault` 文件夹。选择“载入书目”，打开 [training/books.json](books.json)。
 3. 核对状态栏：6 篇笔记、8 处链接、2 条书目、2 处脚注引用、0 处待核对。两篇同名综述应分别定位到各自专题；每部模拟作品均有一篇主文献笔记和一篇引用笔记。若计入 `过程稿`，笔记数会增加一篇。
 
-以上计数仅适用于本组模拟资料。本仓库不分发 SeeZe 程序或源码。
+以上计数仅适用于本组模拟资料。本仓库不分发 SeeZee 程序或源码。
 
 ## D. 可选工具回归
 

@@ -1,6 +1,6 @@
 # Zotero 接入、验证与故障处理
 
-**规范 1.0.0 · 2026-12-25**　[工作流](workflow.md) · [文献库规范](zotero-library-schema.md) · [智能体入口](../AGENTS.md)
+**规范 1.1.0 · 2026-12-29**　[工作流](workflow.md) · [文献库规范](zotero-library-schema.md) · [智能体入口](../AGENTS.md)
 
 **默认离线，不发请求。** 本规范的学习和格式检查不需要 Zotero 正在运行。首次使用只读文档和样本。真实写入必须另获批准。下列说明依据 Zotero 官方文档，具体行为由安装版本、目标库权限和设备设置决定。
 
@@ -8,7 +8,7 @@
 
 | 要做的事 | 首选途径 | 边界 |
 |---|---|---|
-| 给 SeeZe 或只读检查器提供书目 | Zotero 界面导出 CSL JSON 数组 | 离线副本，可能缺引文键、附件、分类和其他原生字段。不是实时同步。 |
+| 给 SeeZee 或只读检查器提供书目 | Zotero 界面导出 CSL JSON 数组 | 离线副本，可能缺引文键、附件、分类和其他原生字段。不是实时同步。 |
 | 核对现有条目 | 目标库界面；已获准且已启用时可用 Local API | 本机服务只作用于实际运行客户端的设备。 |
 | 录入少量已审材料 | 在客户端核对、复用或新建，或经批准做受支持的标准格式导入 | 先在隔离库测试；不能把导入同一文件当作更新或查重。 |
 | 需要自动写入 | 优先评估客户端版本支持的 Local API 写入；云端 Web API 需另获外发授权 | 本规范未提供自动写库指令，API 支持不等于用户同意。 |
@@ -27,7 +27,7 @@
 ## 3. 两种 JSON 与迁移须知
 
 - [`examples/sample-items.json`](../examples/sample-items.json) 演示 `itemType`、`creators`、`date` 等 Zotero 风格字段。只供检查输入形状，不是可自动提交的有效研究材料。
-- [`training/books.json`](../training/books.json) 使用 CSL JSON 的 `type`、`author`、`issued`。只供模拟库、只读校验和 SeeZe 试读。禁止把模拟记录导入真实 Zotero。
+- [`training/books.json`](../training/books.json) 使用 CSL JSON 的 `type`、`author`、`issued`。只供模拟库、只读校验和 SeeZee 试读。禁止把模拟记录导入真实 Zotero。
 - **旧版写入脚本仍可实际发起写入。** 为避免破坏已有集成，公开仓库保留 [`examples/python/save_items.py`](https://github.com/OldAlanLee/academic-research-workflow/blob/main/examples/python/save_items.py) 原路径与行为。它沿用环境变量指定的地址，可能回显响应，且不会替你做书目核验、事务回滚或去重。学习、演练、盘点和无人值守任务禁止运行它。不得把示例直接写入正式库；不得把原始响应发给外部服务。
 - **新版默认命令只有检查功能**：`node tools/check.cjs --self-test`。只读盘点时按 [工具说明](../tools/README.md) 显式指定离线副本。无须提供任何 Zotero 配置或密钥。
 

@@ -1,10 +1,12 @@
 # Academic Research Workflow｜学术研究双库规范
 
-**规范 1.0.0 · 2026-12-25**　|　[智能体先读此页](AGENTS.md)　|　[版本变化](CHANGELOG.md)　|　[模拟演练](training/README.md)
+**统一入口**：[新旧笔记对照与分批迁移](docs/unified-writing.md) · [唯一文献模板](examples/vault/文献/文献精读笔记模板.md) · [字段表](tools/fields.json)。学习阶段只读，迁移另行授权。
+
+**规范 1.1.0 · 2026-12-29**　|　[智能体先读此页](AGENTS.md)　|　[版本变化](CHANGELOG.md)　|　[模拟演练](training/README.md)
 
 面向中文学术研究的多智能体工作流。OpenClaw 负责初筛，Hermes 接手核验，研究者裁决。Obsidian 存放可追溯的研究笔记，Zotero 管理具体版本与引文信息。
 
-本工作流可独立使用，也可配合 [SeeZe（思绎）· 个人历史研究工作台](https://github.com/OldAlanLee/SeeZe-Releases)，从笔记、书稿和书目之间的联系出发，回到原文核对证据。
+本工作流可独立使用，也可配合 [SeeZee（思绎）· 个人历史研究工作台](https://github.com/OldAlanLee/SeeZee-Releases)，从笔记、书稿和书目之间的联系出发，回到原文核对证据。
 
 **第一次交给智能体时，先让它用随包的两篇虚构文献和两个同名专题完成演练。不要把模板目录复制进真实知识库。**
 
@@ -42,18 +44,18 @@ node tools/check.cjs --self-test
 - 批次交接：[交接单](templates/handoff.md) · [候选文献](templates/candidates.md) · [回读单](templates/receipt.md) · [迁移清单](templates/migration.md)。
 - [只读工具说明](tools/README.md) · [环境变量占位符](.env.example) · [贡献须知](CONTRIBUTING.md)。复制填写的表单与本机配置应另存到仓库外。
 
-**兼容性提醒**：完整仓库中的 `examples/python/save_items.py` 仍是带写入行为的旧示例（本地学习包不含该脚本），不是自测工具。首次学习和盘点时禁止运行。`examples/sample-items.json` 是旧式条目结构示例；SeeZe 和只读检查器使用的是 [CSL JSON 演练文件](training/books.json)。
+**兼容性提醒**：完整仓库中的 `examples/python/save_items.py` 仍是带写入行为的旧示例（本地学习包不含该脚本），不是自测工具。首次学习和盘点时禁止运行。`examples/sample-items.json` 是旧式条目结构示例；SeeZee 和只读检查器使用的是 [CSL JSON 演练文件](training/books.json)。
 
-## 可选：用 SeeZe（思绎）追溯出处
+## 可选：用 SeeZee（思绎）追溯出处
 
-[SeeZe 1.0.2 官方发布页](https://github.com/OldAlanLee/SeeZe-Releases/releases/tag/v1.0.2) · [使用许可](https://github.com/OldAlanLee/SeeZe-Releases/blob/main/RIGHTS.md) · [模拟演练](training/README.md)
+[SeeZee 1.0.3 官方发布页](https://github.com/OldAlanLee/SeeZee-Releases/releases/tag/v1.0.3) · [使用许可](https://github.com/OldAlanLee/SeeZee-Releases/blob/main/RIGHTS.md) · [模拟演练](training/README.md)
 
-1. 先阅读许可。符合使用条件后，在发布页的 **Assets** 中下载 `SeeZe-1.0.2-Offline.zip`，解压并用桌面浏览器打开 `SeeZe-1.0.2.html`。GitHub 自动生成的 **Source code** 压缩包不含运行程序。
+1. 先阅读许可。符合使用条件后，在发布页的 **Assets** 中下载 `SeeZee-1.0.3-Offline.zip`，解压并用桌面浏览器打开 `SeeZee-1.0.3.html`。GitHub 自动生成的 **Source code** 压缩包不含运行程序。
 2. 首次试用可在“打开笔记库”中排除 `过程稿`，选择本仓库的 `training/vault`，再通过“载入书目”打开 `training/books.json`。正式研究时，选择自己的 Obsidian 笔记库和从 Zotero 导出的 CSL JSON，勿混用模拟资料。
-3. 从关系图谱查看共同引用的文献，在书稿中定位脚注，再对照所用版本核实。SeeZe 在本机只读处理原始资料。需要保留人工确认时，关闭或刷新前请导出索引。软件中的关联提示不能代替研究者对原文的核查。
+3. 从关系图谱查看共同引用的文献，在书稿中定位脚注，再对照所用版本核实。SeeZee 在本机只读处理原始资料。关闭或刷新前用「研究进度 → 导出进度」保存确认与忽略记录。重开同库与书目后从「导入进度」预览；图表用「成果导出」。软件中的关联提示不能代替研究者对原文的核查。
 
 ## 范围与许可
 
 本工作流、模板与检查脚本沿用本仓库的 [MIT License](LICENSE)。目录 `tools/vendor/` 内附 [js-yaml 许可声明](tools/vendor/js-yaml.LICENSE.txt)。
 
-**SeeZe 单独授权。** 本仓库不包含 SeeZe 程序或源码，本仓库的 MIT 许可不适用于 SeeZe。官方离线包可公开下载，符合条件的一般个人可直接免费用于学习、私人阅读、资料整理与独立非商业研究。高校教师的全部使用（含私人研究）、各教育阶段的教师演示、学术机构或组织化使用及商业使用，均须事先取得书面授权。具体条件及再分发限制见 [SeeZe 使用许可](https://github.com/OldAlanLee/SeeZe-Releases/blob/main/RIGHTS.md)。
+**SeeZee 单独授权。** 本仓库不包含 SeeZee 程序或源码，本仓库的 MIT 许可不适用于 SeeZee。官方离线包可公开下载，符合条件的一般个人可直接免费用于学习、私人阅读、资料整理与独立非商业研究。高校教师的全部使用（含私人研究）、各教育阶段的教师演示、学术机构或组织化使用及商业使用，均须事先取得书面授权。具体条件及再分发限制见 [SeeZee 使用许可](https://github.com/OldAlanLee/SeeZee-Releases/blob/main/RIGHTS.md)。
